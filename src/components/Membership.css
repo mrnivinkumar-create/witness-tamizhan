@@ -1,0 +1,541 @@
+/* ==========================================================================
+   WITNESS TAMIZHAN — Dedicated Membership Page (Black & Red Theme)
+   ========================================================================== */
+
+.wt-membership-section {
+  position: relative;
+  background-color: #080808;
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  padding: calc(var(--nav-height) + 3.5rem) 0 7.5rem;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.wt-membership-bg-glow {
+  position: absolute;
+  inset: 10% 5% 5%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(229, 9, 20, 0.14) 0%,
+    rgba(229, 9, 20, 0.03) 36%,
+    rgba(8, 8, 8, 0) 68%
+  );
+  filter: blur(30px);
+  animation: wtMembershipGlowDrift 11s ease-in-out infinite alternate;
+}
+
+.wt-membership-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .wt-membership-container {
+    padding: 0 2.5rem;
+  }
+}
+
+.wt-membership-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 4rem;
+}
+
+.wt-membership-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #E50914;
+  margin-bottom: 0.9rem;
+}
+
+.wt-membership-eyebrow::before,
+.wt-membership-eyebrow::after {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background-color: #E50914;
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.55);
+}
+
+.wt-membership-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 6vw, 4.9rem);
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin: 0 0 1.05rem;
+}
+
+.wt-membership-subtitle {
+  font-size: clamp(0.95rem, 1.35vw, 1.06rem);
+  line-height: 1.7;
+  color: #B5B5B5;
+  max-width: 54ch;
+  margin: 0 auto;
+}
+
+.wt-membership-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .wt-membership-grid {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: stretch;
+  }
+}
+
+@media (min-width: 1080px) {
+  .wt-membership-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    align-items: center;
+  }
+}
+
+.wt-membership-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #151515;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 2.25rem 2rem;
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 620ms var(--wt-card-delay, 0.1s) cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms var(--wt-card-delay, 0.1s) cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease,
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wt-membership-section.is-visible .wt-membership-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wt-membership-card--featured {
+  background: linear-gradient(180deg, #1E1113 0%, #151515 100%);
+  border: 1.5px solid rgba(229, 9, 20, 0.78);
+  box-shadow: 0 0 28px rgba(229, 9, 20, 0.18);
+}
+
+@media (min-width: 1080px) {
+  .wt-membership-card--featured {
+    padding: 3rem 2.15rem;
+    min-height: 540px;
+  }
+}
+
+.wt-membership-section.is-visible .wt-membership-card--featured {
+  animation:
+    wtMembershipFloat 5.5s 0.9s ease-in-out infinite,
+    wtMembershipBorderGlow 3.8s ease-in-out infinite;
+}
+
+.wt-membership-popular-badge {
+  position: absolute;
+  top: -14px;
+  right: 1.75rem;
+  padding: 0.38rem 0.9rem;
+  background-color: #E50914;
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 18px rgba(229, 9, 20, 0.45);
+  animation: wtMembershipBadgePulse 2.8s ease-in-out infinite;
+}
+
+.wt-membership-section.is-visible .wt-membership-card:hover {
+  transition-delay: 0s;
+  transform: translateY(-8px);
+  border-color: #FF3030;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.75), 0 0 26px rgba(229, 9, 20, 0.24);
+}
+
+.wt-membership-section.is-visible .wt-membership-card--featured:hover {
+  animation: wtMembershipBorderGlow 3.8s ease-in-out infinite;
+}
+
+.wt-membership-card-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.wt-membership-plan-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background-color: rgba(229, 9, 20, 0.14);
+  border: 1px solid rgba(229, 9, 20, 0.42);
+  color: #FF3030;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease;
+}
+
+.wt-membership-card:hover .wt-membership-plan-icon {
+  transform: scale(1.1);
+  background-color: rgba(229, 9, 20, 0.24);
+}
+
+.wt-membership-plan-name {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.wt-membership-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-bottom: 1.35rem;
+}
+
+.wt-membership-price {
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 4vw, 3.4rem);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  color: #FF3030;
+}
+
+.wt-membership-period {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #B5B5B5;
+  text-transform: uppercase;
+}
+
+.wt-membership-divider {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.1);
+  margin-bottom: 1.5rem;
+}
+
+.wt-membership-features {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.wt-membership-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.wt-membership-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  background-color: rgba(229, 9, 20, 0.16);
+  color: #FF3030;
+}
+
+.wt-membership-card-action {
+  margin-top: auto;
+}
+
+.wt-membership-join-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.98rem 1.4rem;
+  background-color: #E50914;
+  border: 2px solid #E50914;
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 0.83rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+.wt-membership-join-btn:hover,
+.wt-membership-join-btn:focus-visible {
+  background-color: #FF3030;
+  border-color: #FF3030;
+  transform: scale(1.02);
+  box-shadow: 0 10px 26px rgba(229, 9, 20, 0.38);
+  outline: none;
+}
+
+.wt-membership-join-btn:active {
+  transform: scale(0.98);
+}
+
+.wt-membership-btn-arrow {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wt-membership-join-btn:hover .wt-membership-btn-arrow {
+  transform: translateX(5px);
+}
+
+/* Modal */
+.wt-membership-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  background-color: rgba(8, 8, 8, 0.86);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.wt-membership-modal {
+  width: 100%;
+  max-width: 520px;
+  background-color: #151515;
+  border: 1px solid rgba(229, 9, 20, 0.65);
+  padding: 2rem;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.82);
+}
+
+.wt-membership-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.wt-membership-modal-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FF3030;
+  margin-bottom: 0.35rem;
+}
+
+.wt-membership-modal-title {
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.wt-membership-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background-color: #080808;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.wt-membership-modal-close:hover,
+.wt-membership-modal-close:focus-visible {
+  border-color: #E50914;
+  color: #FF3030;
+  outline: none;
+}
+
+.wt-membership-modal-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.wt-membership-field-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 540px) {
+  .wt-membership-field-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.wt-membership-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.wt-membership-field label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #B5B5B5;
+}
+
+.wt-membership-field input {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  background-color: #080808;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+.wt-membership-field input:focus {
+  outline: none;
+  border-color: #E50914;
+}
+
+.wt-membership-contact-link {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #B5B5B5;
+  margin-top: 0.25rem;
+}
+
+.wt-membership-contact-link:hover {
+  color: #FF3030;
+}
+
+.wt-membership-modal-success {
+  text-align: center;
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem 0 0.25rem;
+}
+
+.wt-membership-success-icon {
+  color: #2ECC71;
+  margin: 0 auto;
+}
+
+.wt-membership-modal-success h4 {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.wt-membership-modal-success p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #B5B5B5;
+  margin: 0;
+}
+
+.wt-membership-modal-actions {
+  margin-top: 0.5rem;
+}
+
+@keyframes wtMembershipGlowDrift {
+  0% {
+    transform: translate(-2%, -1%) scale(1);
+  }
+  100% {
+    transform: translate(2%, 2%) scale(1.06);
+  }
+}
+
+@keyframes wtMembershipFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes wtMembershipBorderGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 22px rgba(229, 9, 20, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 38px rgba(255, 48, 48, 0.3);
+  }
+}
+
+@keyframes wtMembershipBadgePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 767px) {
+  .wt-membership-section {
+    padding: calc(var(--nav-height) + 2.5rem) 0 5.5rem;
+  }
+
+  .wt-membership-section.is-visible .wt-membership-card--featured {
+    animation: wtMembershipBorderGlow 3.8s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wt-membership-bg-glow,
+  .wt-membership-popular-badge,
+  .wt-membership-section.is-visible .wt-membership-card--featured {
+    animation: none;
+  }
+
+  .wt-membership-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .wt-membership-plan-icon,
+  .wt-membership-join-btn,
+  .wt-membership-btn-arrow {
+    transition: none;
+  }
+}
